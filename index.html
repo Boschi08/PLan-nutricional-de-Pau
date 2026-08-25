@@ -1,0 +1,785 @@
+<title>Fuerza Semanal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap">
+
+<style>
+  /* ---------- tokens: light (default) ---------- */
+  :root {
+    --bg: #f2efe1;
+    --surface: #fbf9f1;
+    --surface-alt: #ece7d6;
+    --ink: #23201a;
+    --ink-secondary: #6b6154;
+    --border: rgba(35,32,26,0.12);
+    --border-strong: rgba(35,32,26,0.20);
+
+    --accent: #bd6034;         /* terracotta — entreno / brand */
+    --accent-strong: #8a4423;
+    --accent-tint: #f3e4d8;
+    --teal: #0072a0;           /* descanso / proteína */
+    --teal-strong: #05506e;
+    --teal-tint: #dceef3;
+    --amber: #c9932e;          /* carbohidratos */
+    --amber-strong: #8a6112;
+    --wine: #9c3f6c;           /* grasas */
+    --wine-strong: #722c4e;
+
+    --shadow: 0 1px 2px rgba(35,32,26,0.06), 0 6px 20px rgba(35,32,26,0.06);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17140f;
+      --surface: #201c15;
+      --surface-alt: #2a251c;
+      --ink: #f3eee1;
+      --ink-secondary: #c4bba8;
+      --border: rgba(243,238,225,0.12);
+      --border-strong: rgba(243,238,225,0.22);
+
+      --accent: #ce7248;
+      --accent-strong: #f2b594;
+      --accent-tint: #3a2a1f;
+      --teal: #1f86ae;
+      --teal-strong: #8fd1ea;
+      --teal-tint: #1b333b;
+      --amber: #be8736;
+      --amber-strong: #e8c077;
+      --wine: #a85780;
+      --wine-strong: #e0a9c4;
+
+      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.4);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17140f;
+    --surface: #201c15;
+    --surface-alt: #2a251c;
+    --ink: #f3eee1;
+    --ink-secondary: #c4bba8;
+    --border: rgba(243,238,225,0.12);
+    --border-strong: rgba(243,238,225,0.22);
+
+    --accent: #ce7248;
+    --accent-strong: #f2b594;
+    --accent-tint: #3a2a1f;
+    --teal: #1f86ae;
+    --teal-strong: #8fd1ea;
+    --teal-tint: #1b333b;
+    --amber: #be8736;
+    --amber-strong: #e8c077;
+    --wine: #a85780;
+    --wine-strong: #e0a9c4;
+
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.4);
+    color-scheme: dark;
+  }
+
+  /* ---------- base ---------- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 36px 20px 64px; }
+  h1, h2, h3, h4 {
+    font-family: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  p { max-width: 66ch; }
+  section { margin-top: 54px; }
+  section:first-of-type { margin-top: 42px; }
+
+  /* ---------- masthead ---------- */
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(29px, 6vw, 41px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+  }
+  .dek {
+    font-size: 16.5px;
+    color: var(--ink-secondary);
+    max-width: 58ch;
+    margin: 0 0 20px;
+  }
+  .stat-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    color: var(--ink);
+  }
+
+  /* ---------- section heads ---------- */
+  h2 {
+    font-weight: 600;
+    font-size: clamp(20px, 4vw, 24px);
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .section-note {
+    color: var(--ink-secondary);
+    font-size: 14.5px;
+    margin: 0 0 22px;
+    max-width: 62ch;
+  }
+
+  /* ---------- icons ---------- */
+  svg.icon {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* ---------- target cards ---------- */
+  .target-cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 640px) { .target-cards { grid-template-columns: 1fr 1fr; } }
+  .target-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .target-card-head { display: flex; align-items: center; gap: 9px; margin-bottom: 2px; }
+  .target-card-head .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .target-card.entreno .dot { background: var(--accent); }
+  .target-card.descanso .dot { background: var(--teal); }
+  .target-card h3 { font-size: 16.5px; font-weight: 600; margin: 0; flex: 1; }
+  .target-days {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+    letter-spacing: 0.02em;
+  }
+  .kcal { margin: 14px 0 16px; }
+  .kcal .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .kcal .unit { font-size: 14px; color: var(--ink-secondary); margin-left: 4px; }
+  .macro-bar {
+    display: flex;
+    height: 10px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface-alt);
+    margin-bottom: 14px;
+  }
+  .macro-bar .seg { height: 100%; border-right: 2px solid var(--surface); }
+  .macro-bar .seg:last-child { border-right: none; }
+  .seg.protein { background: var(--teal); }
+  .seg.carb { background: var(--amber); }
+  .seg.fat { background: var(--wine); }
+  .macro-legend { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; }
+  .macro-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+  .macro-legend b {
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    margin-left: auto;
+  }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .swatch.protein { background: var(--teal); }
+  .swatch.carb { background: var(--amber); }
+  .swatch.fat { background: var(--wine); }
+
+  /* ---------- portion guide ---------- */
+  .portion-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (min-width: 640px) { .portion-grid { grid-template-columns: repeat(4, 1fr); } }
+  .portion-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+  .portion-item svg.icon { margin-bottom: 12px; }
+  .portion-item.protein svg.icon { color: var(--teal); }
+  .portion-item.carb svg.icon { color: var(--amber); }
+  .portion-item.fat svg.icon { color: var(--wine); }
+  .portion-item.veg svg.icon { color: var(--ink-secondary); }
+  .portion-item h4 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+  .portion-item p { font-size: 13.5px; color: var(--ink-secondary); margin: 0; line-height: 1.5; }
+
+  /* ---------- day tabs ---------- */
+  .day-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+    margin-bottom: 18px;
+  }
+  .day-tab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 14px 9px;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .day-tab .tab-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .day-tab.type-entreno .tab-dot { background: var(--accent); }
+  .day-tab.type-descanso .tab-dot { background: var(--teal); }
+  .day-tab[aria-selected="true"] {
+    color: var(--ink);
+    background: var(--surface);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+  .day-tab:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .day-tab .today-flag {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 999px;
+    padding: 1.5px 5px;
+  }
+  .day-tab.is-today .today-flag { display: inline-block; }
+
+  /* ---------- day panels & meals ---------- */
+  .day-panel[hidden] { display: none; }
+  .day-panel-head { margin-bottom: 14px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .badge.entreno { background: var(--accent-tint); color: var(--accent-strong); }
+  .badge.entreno .dot { background: var(--accent); }
+  .badge.descanso { background: var(--teal-tint); color: var(--teal-strong); }
+  .badge.descanso .dot { background: var(--teal); }
+
+  .meal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 600px) { .meal-grid { grid-template-columns: 1fr 1fr; } }
+  .meal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px 18px;
+  }
+  .meal-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .meal-card-head svg.icon { color: var(--ink-secondary); }
+  .meal-card-head h4 { font-size: 15.5px; font-weight: 600; margin: 0; flex: 1; }
+  .kcal-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .meal-card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); max-width: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .day-panel:not([hidden]) { animation: fade-in 0.25s ease; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- tips ---------- */
+  .tip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 13px; counter-reset: tip; }
+  .tip-list li { display: flex; gap: 13px; counter-increment: tip; font-size: 15px; line-height: 1.55; }
+  .tip-list li::before {
+    content: counter(tip);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 12.5px;
+    color: var(--accent-strong);
+    background: var(--accent-tint);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ---------- footer ---------- */
+  .disclaimer {
+    margin-top: 58px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+    max-width: none;
+  }
+
+  /* ---------- print / PDF export ---------- */
+  .print-day-title { display: none; }
+  @media print {
+    @page { size: A4; margin: 15mm; }
+    body { background: var(--bg); }
+    .day-tabs, .today-flag { display: none !important; }
+    .day-panel[hidden] { display: block !important; }
+    .day-panel { margin-bottom: 26px; break-inside: avoid; }
+    .print-day-title {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .meal-grid { grid-template-columns: 1fr 1fr !important; }
+    .target-cards { grid-template-columns: 1fr 1fr !important; }
+    .meal-card, .target-card, .portion-item { break-inside: avoid; box-shadow: none; }
+    section { break-before: auto; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="14" r="4.5"/>
+      <line x1="12" y1="3.5" x2="12" y2="6"/>
+      <line x1="4.8" y1="7.3" x2="6.6" y2="9"/>
+      <line x1="19.2" y1="7.3" x2="17.4" y2="9"/>
+      <line x1="2.5" y1="15" x2="5.2" y2="15"/>
+      <line x1="18.8" y1="15" x2="21.5" y2="15"/>
+    </symbol>
+    <symbol id="icon-plate" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8"/>
+      <circle cx="12" cy="12" r="4.5"/>
+    </symbol>
+    <symbol id="icon-apple" viewBox="0 0 24 24">
+      <circle cx="12" cy="14" r="6.5"/>
+      <line x1="12" y1="7.5" x2="12" y2="4.5"/>
+      <line x1="12" y1="6" x2="15.2" y2="4.2"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <circle cx="11" cy="13" r="5.5"/>
+      <circle cx="18" cy="7.5" r="0.9" style="fill:currentColor;stroke:none"/>
+      <circle cx="20.2" cy="11.5" r="0.6" style="fill:currentColor;stroke:none"/>
+    </symbol>
+    <symbol id="icon-fish" viewBox="0 0 24 24">
+      <ellipse cx="10" cy="12" rx="7" ry="4"/>
+      <polygon points="17,12 22,8.7 22,15.3"/>
+      <circle cx="6" cy="11" r="0.8" style="fill:currentColor;stroke:none"/>
+    </symbol>
+    <symbol id="icon-grain" viewBox="0 0 24 24">
+      <polygon points="4,10 20,10 16,17.5 8,17.5"/>
+      <circle cx="9.5" cy="7.8" r="0.9" style="fill:currentColor;stroke:none"/>
+      <circle cx="12.5" cy="7" r="0.9" style="fill:currentColor;stroke:none"/>
+      <circle cx="15.5" cy="7.8" r="0.9" style="fill:currentColor;stroke:none"/>
+    </symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <polygon points="12,4 18,11 12,20 6,11"/>
+      <line x1="12" y1="6.5" x2="12" y2="17.5"/>
+    </symbol>
+    <symbol id="icon-olives" viewBox="0 0 24 24">
+      <circle cx="9" cy="13" r="4"/>
+      <circle cx="16" cy="10.5" r="3.4"/>
+      <line x1="16" y1="7.1" x2="17.3" y2="5.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">Plan de alimentación personalizado</p>
+    <h1>Ganá músculo, bajá grasa</h1>
+    <p class="dek">Un plan de comidas para acompañar tus 4 días de entrenamiento — pensado para tonificar piernas y abdomen, marcar glúteos y bajar grasa sin perder músculo en el camino.</p>
+    <div class="stat-chips">
+      <span class="chip">65 kg</span>
+      <span class="chip">1,63 m</span>
+      <span class="chip">Entrena 4x / semana</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-cuanto">
+    <h2 id="h-cuanto">Cuánto comer</h2>
+    <p class="section-note">Estimado a partir de tu peso, altura, edad y actividad. Es un punto de partida, no una ciencia exacta — se ajusta según cómo te sientas y progreses.</p>
+    <div class="target-cards">
+      <article class="target-card entreno">
+        <div class="target-card-head">
+          <span class="dot"></span>
+          <h3>Día de entreno</h3>
+          <span class="target-days">Lun · Mar · Jue · Vie</span>
+        </div>
+        <p class="kcal"><span class="num">1.800</span><span class="unit">kcal</span></p>
+        <div class="macro-bar" role="img" aria-label="Proteínas 130 gramos, carbohidratos 195 gramos, grasas 58 gramos">
+          <span class="seg protein" style="width:29%"></span>
+          <span class="seg carb" style="width:43%"></span>
+          <span class="seg fat" style="width:28%"></span>
+        </div>
+        <ul class="macro-legend">
+          <li><span class="swatch protein"></span>Proteínas <b>130 g</b></li>
+          <li><span class="swatch carb"></span>Carbohidratos <b>195 g</b></li>
+          <li><span class="swatch fat"></span>Grasas <b>58 g</b></li>
+        </ul>
+      </article>
+      <article class="target-card descanso">
+        <div class="target-card-head">
+          <span class="dot"></span>
+          <h3>Día de descanso</h3>
+          <span class="target-days">Mié · Sáb · Dom</span>
+        </div>
+        <p class="kcal"><span class="num">1.650</span><span class="unit">kcal</span></p>
+        <div class="macro-bar" role="img" aria-label="Proteínas 130 gramos, carbohidratos 150 gramos, grasas 58 gramos">
+          <span class="seg protein" style="width:32%"></span>
+          <span class="seg carb" style="width:36%"></span>
+          <span class="seg fat" style="width:32%"></span>
+        </div>
+        <ul class="macro-legend">
+          <li><span class="swatch protein"></span>Proteínas <b>130 g</b></li>
+          <li><span class="swatch carb"></span>Carbohidratos <b>150 g</b></li>
+          <li><span class="swatch fat"></span>Grasas <b>58 g</b></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-medir">
+    <h2 id="h-medir">Cómo medir sin balanza</h2>
+    <p class="section-note">No necesitás pesar nada: con estas referencias de tu propia mano alcanza.</p>
+    <div class="portion-grid">
+      <div class="portion-item protein">
+        <svg class="icon" aria-hidden="true"><use href="#icon-fish"/></svg>
+        <h4>Proteína</h4>
+        <p>1 palma de tu mano ≈ 120–150 g cocido: pollo, carne, pescado, huevo, tofu.</p>
+      </div>
+      <div class="portion-item carb">
+        <svg class="icon" aria-hidden="true"><use href="#icon-grain"/></svg>
+        <h4>Carbohidratos</h4>
+        <p>1 puño cerrado ≈ 150 g cocido: arroz, batata, papa, legumbres, avena.</p>
+      </div>
+      <div class="portion-item veg">
+        <svg class="icon" aria-hidden="true"><use href="#icon-leaf"/></svg>
+        <h4>Vegetales</h4>
+        <p>2 puños, sin límite — cuantos más, mejor.</p>
+      </div>
+      <div class="portion-item fat">
+        <svg class="icon" aria-hidden="true"><use href="#icon-olives"/></svg>
+        <h4>Grasas</h4>
+        <p>1 pulgar o puñado chico ≈ 1–2 cditas de aceite o 6–8 frutos secos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-semana">
+    <h2 id="h-semana">Tu semana</h2>
+    <p class="section-note">Elegí un día para ver las 4 comidas. El punto de color marca si es día de entreno o de descanso.</p>
+
+    <div class="day-tabs" role="tablist" aria-label="Días de la semana">
+      <button class="day-tab type-entreno" role="tab" id="tab-lun" aria-controls="panel-lun" aria-selected="true" data-day="lun" type="button">
+        <span class="tab-dot"></span>Lun<span class="today-flag">HOY</span>
+      </button>
+      <button class="day-tab type-entreno" role="tab" id="tab-mar" aria-controls="panel-mar" aria-selected="false" data-day="mar" type="button">
+        <span class="tab-dot"></span>Mar<span class="today-flag">HOY</span>
+      </button>
+      <button class="day-tab type-descanso" role="tab" id="tab-mie" aria-controls="panel-mie" aria-selected="false" data-day="mie" type="button">
+        <span class="tab-dot"></span>Mié<span class="today-flag">HOY</span>
+      </button>
+      <button class="day-tab type-entreno" role="tab" id="tab-jue" aria-controls="panel-jue" aria-selected="false" data-day="jue" type="button">
+        <span class="tab-dot"></span>Jue<span class="today-flag">HOY</span>
+      </button>
+      <button class="day-tab type-entreno" role="tab" id="tab-vie" aria-controls="panel-vie" aria-selected="false" data-day="vie" type="button">
+        <span class="tab-dot"></span>Vie<span class="today-flag">HOY</span>
+      </button>
+      <button class="day-tab type-descanso" role="tab" id="tab-sab" aria-controls="panel-sab" aria-selected="false" data-day="sab" type="button">
+        <span class="tab-dot"></span>Sáb<span class="today-flag">HOY</span>
+      </button>
+      <button class="day-tab type-descanso" role="tab" id="tab-dom" aria-controls="panel-dom" aria-selected="false" data-day="dom" type="button">
+        <span class="tab-dot"></span>Dom<span class="today-flag">HOY</span>
+      </button>
+    </div>
+
+    <!-- LUNES -->
+    <div class="day-panel" id="panel-lun" data-day="lun" role="tabpanel" aria-labelledby="tab-lun" tabindex="0">
+      <h3 class="print-day-title">Lunes</h3>
+      <div class="day-panel-head"><span class="badge entreno"><span class="dot"></span>Día de entreno</span></div>
+      <div class="meal-grid">
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><h4>Desayuno</h4><span class="kcal-tag">~400 kcal</span></div>
+          <p>2 huevos revueltos + 1 rodaja de pan integral con ¼ de palta + 1 fruta.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-plate"/></svg><h4>Almuerzo</h4><span class="kcal-tag">~500 kcal</span></div>
+          <p>Pollo a la plancha (1 palma) + arroz integral (1 puño) + ensalada de tomate y lechuga con aceite de oliva.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg><h4>Merienda</h4><span class="kcal-tag">~300 kcal</span></div>
+          <p>Yogur natural descremado + 1 cda de avena + 1 cdita de miel + un puñado de nueces.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg><h4>Cena</h4><span class="kcal-tag">~600 kcal</span></div>
+          <p>Salmón o merluza al horno (1 palma y media) + batata asada (1 puño y medio) + brócoli al vapor con aceite de oliva.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- MARTES -->
+    <div class="day-panel" id="panel-mar" data-day="mar" role="tabpanel" aria-labelledby="tab-mar" tabindex="0" hidden>
+      <h3 class="print-day-title">Martes</h3>
+      <div class="day-panel-head"><span class="badge entreno"><span class="dot"></span>Día de entreno</span></div>
+      <div class="meal-grid">
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><h4>Desayuno</h4><span class="kcal-tag">~400 kcal</span></div>
+          <p>Avena cocida con leche descremada + banana + 1 cda de semillas de chía + canela.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-plate"/></svg><h4>Almuerzo</h4><span class="kcal-tag">~500 kcal</span></div>
+          <p>Carne magra, bife de nalga o cuadril (1 palma) + puré de batata (1 puño) + ensalada de zanahoria y remolacha con aceite de oliva.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg><h4>Merienda</h4><span class="kcal-tag">~300 kcal</span></div>
+          <p>2 tostadas integrales con queso untable descremado + 1 fruta.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg><h4>Cena</h4><span class="kcal-tag">~600 kcal</span></div>
+          <p>Tortilla de 2 huevos con espinaca y champiñones + 1 rodaja de pan integral + ensalada verde con aceite de oliva.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- MIÉRCOLES -->
+    <div class="day-panel" id="panel-mie" data-day="mie" role="tabpanel" aria-labelledby="tab-mie" tabindex="0" hidden>
+      <h3 class="print-day-title">Miércoles</h3>
+      <div class="day-panel-head"><span class="badge descanso"><span class="dot"></span>Día de descanso</span></div>
+      <div class="meal-grid">
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><h4>Desayuno</h4><span class="kcal-tag">~380 kcal</span></div>
+          <p>Yogur natural con granola casera baja en azúcar (2 cdas) y frutillas.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-plate"/></svg><h4>Almuerzo</h4><span class="kcal-tag">~480 kcal</span></div>
+          <p>Guiso de lentejas con verduras (zanahoria, cebolla, morrón) + un poco de arroz (½ puño) + ensalada.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg><h4>Merienda</h4><span class="kcal-tag">~270 kcal</span></div>
+          <p>Licuado de banana con leche descremada y 1 cda de avena.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg><h4>Cena</h4><span class="kcal-tag">~520 kcal</span></div>
+          <p>Pollo al horno (1 palma) con zapallitos grillados y ensalada de hojas verdes con aceite de oliva.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- JUEVES -->
+    <div class="day-panel" id="panel-jue" data-day="jue" role="tabpanel" aria-labelledby="tab-jue" tabindex="0" hidden>
+      <h3 class="print-day-title">Jueves</h3>
+      <div class="day-panel-head"><span class="badge entreno"><span class="dot"></span>Día de entreno</span></div>
+      <div class="meal-grid">
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><h4>Desayuno</h4><span class="kcal-tag">~400 kcal</span></div>
+          <p>2 huevos + 1 rodaja de pan integral + ¼ de palta + café o té.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-plate"/></svg><h4>Almuerzo</h4><span class="kcal-tag">~500 kcal</span></div>
+          <p>Merluza o atún al natural (1 palma y media) + arroz (1 puño) + ensalada de choclo, tomate y lechuga.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg><h4>Merienda</h4><span class="kcal-tag">~300 kcal</span></div>
+          <p>Yogur + 1 fruta + un puñado de almendras.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg><h4>Cena</h4><span class="kcal-tag">~600 kcal</span></div>
+          <p>Carne magra (1 palma y media) + batata al horno (1 puño y medio) + brócoli y zanahoria al vapor con aceite de oliva.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- VIERNES -->
+    <div class="day-panel" id="panel-vie" data-day="vie" role="tabpanel" aria-labelledby="tab-vie" tabindex="0" hidden>
+      <h3 class="print-day-title">Viernes</h3>
+      <div class="day-panel-head"><span class="badge entreno"><span class="dot"></span>Día de entreno</span></div>
+      <div class="meal-grid">
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><h4>Desayuno</h4><span class="kcal-tag">~400 kcal</span></div>
+          <p>Avena con yogur, frutos rojos y 1 cda de semillas de lino.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-plate"/></svg><h4>Almuerzo</h4><span class="kcal-tag">~500 kcal</span></div>
+          <p>Pollo (1 palma) + quinoa o arroz (1 puño) + ensalada mixta con aceite de oliva.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg><h4>Merienda</h4><span class="kcal-tag">~300 kcal</span></div>
+          <p>2 tostadas con queso untable + jamón cocido o pavita + 1 fruta.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg><h4>Cena</h4><span class="kcal-tag">~600 kcal</span></div>
+          <p>Pescado blanco (1 palma y media) + puré de calabaza (1 puño y medio) + ensalada verde con aceite de oliva.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- SÁBADO -->
+    <div class="day-panel" id="panel-sab" data-day="sab" role="tabpanel" aria-labelledby="tab-sab" tabindex="0" hidden>
+      <h3 class="print-day-title">Sábado</h3>
+      <div class="day-panel-head"><span class="badge descanso"><span class="dot"></span>Día de descanso</span></div>
+      <div class="meal-grid">
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><h4>Desayuno</h4><span class="kcal-tag">~380 kcal</span></div>
+          <p>2 tostadas integrales con huevo revuelto + 1 fruta.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-plate"/></svg><h4>Almuerzo</h4><span class="kcal-tag">~480 kcal</span></div>
+          <p>Ensalada de garbanzos con atún al natural, tomate, cebolla y aceite de oliva.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg><h4>Merienda</h4><span class="kcal-tag">~270 kcal</span></div>
+          <p>Yogur con fruta y un puñado de nueces.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg><h4>Cena</h4><span class="kcal-tag">~520 kcal</span></div>
+          <p>Pollo a la plancha (1 palma) con hojas verdes, zanahoria y un toque de queso fresco.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- DOMINGO -->
+    <div class="day-panel" id="panel-dom" data-day="dom" role="tabpanel" aria-labelledby="tab-dom" tabindex="0" hidden>
+      <h3 class="print-day-title">Domingo</h3>
+      <div class="day-panel-head"><span class="badge descanso"><span class="dot"></span>Día de descanso</span></div>
+      <div class="meal-grid">
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><h4>Desayuno</h4><span class="kcal-tag">~380 kcal</span></div>
+          <p>Yogur con avena (2 cdas), banana y 1 cdita de miel.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-plate"/></svg><h4>Almuerzo</h4><span class="kcal-tag">~480 kcal</span></div>
+          <p>Carne magra al horno (1 palma) + vegetales asados (zapallito, berenjena y morrón) + un poco de arroz (½ puño).</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-apple"/></svg><h4>Merienda</h4><span class="kcal-tag">~270 kcal</span></div>
+          <p>Licuado de frutas con un puñado de frutos secos.</p>
+        </article>
+        <article class="meal-card">
+          <div class="meal-card-head"><svg class="icon" aria-hidden="true"><use href="#icon-moon"/></svg><h4>Cena</h4><span class="kcal-tag">~520 kcal</span></div>
+          <p>Revuelto de 2 huevos con espinaca, champiñones y queso fresco + ensalada.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tips">
+    <h2 id="h-tips">Para que el plan funcione</h2>
+    <ol class="tip-list">
+      <li>Tomá entre 2 y 2,5 litros de agua por día — un poco más los días que entrenás.</li>
+      <li>Sumá una porción de proteína en cada comida: es lo que más te va a ayudar a marcar músculo mientras bajás grasa.</li>
+      <li>Los días de entreno, comé el carbohidrato principal cerca del entrenamiento (antes o después) para tener energía y recuperarte mejor.</li>
+      <li>La comida acompaña, pero lo que realmente marca piernas, abdomen y glúteos es el trabajo de fuerza: sentadillas, hip thrust, zancadas y peso muerto, con sobrecarga progresiva.</li>
+      <li>Dormí entre 7 y 9 horas — es cuando el cuerpo recupera y construye músculo.</li>
+      <li>Pesate como mucho una vez por semana y a la misma hora: el peso varía día a día y no cuenta toda la historia.</li>
+      <li>Estos son valores estimados. Si en 2-3 semanas no ves cambios o te falta energía, se puede ajustar la cantidad — no hay que quedarse fijo en un número.</li>
+    </ol>
+  </section>
+
+  <footer class="disclaimer">
+    <p>Esta es una guía general de alimentación armada a partir de los datos que compartiste (peso, altura, edad aproximada y frecuencia de entrenamiento). No es un plan clínico ni reemplaza la consulta con un nutricionista o médico — especialmente si tenés alguna condición de salud, tomás medicación o notás que algo no te cae bien. Ante cualquier duda, consultá con un profesional.</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.day-tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.day-panel'));
+    var tablist = document.querySelector('.day-tabs');
+
+    function select(day, opts) {
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-selected', t.dataset.day === day ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.dataset.day !== day;
+      });
+      if (opts && opts.scroll) {
+        var active = tabs.filter(function (t) { return t.dataset.day === day; })[0];
+        if (active && active.scrollIntoView) {
+          active.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      }
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { select(t.dataset.day); });
+    });
+
+    if (tablist) {
+      tablist.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var idx = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+        var next = e.key === 'ArrowRight' ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+        tabs[next].focus();
+        select(tabs[next].dataset.day);
+        e.preventDefault();
+      });
+    }
+
+    try {
+      var order = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab']; // Date#getDay(): 0=Sun..6=Sat
+      var todayKey = order[new Date().getDay()];
+      var todayTab = document.querySelector('.day-tab[data-day="' + todayKey + '"]');
+      if (todayTab) { todayTab.classList.add('is-today'); }
+      select(todayKey, { scroll: true });
+    } catch (e) {
+      select('lun');
+    }
+  })();
+</script>
